@@ -1,0 +1,84 @@
+body{
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    padding: 20px 15px;
+    background-color: aliceblue;
+    color: rgb( 235, 185, 135);
+
+}
+ul, ol, dl{
+    margin-bottom: 20px;
+    line-height: 1.4;
+    color: blueviolet;
+    box-sizing: border-box;
+    padding: 20px;
+}
+ul li a{
+    color: blue;
+    font-weight: bold;
+    text-decoration: none;
+    box-sizing: border-box;
+    border-radius: 10px;
+    padding: 10px;
+}
+p{
+    color: blueviolet;
+    font-size: 20px;
+    direction: ltr;
+    letter-spacing: 2px;
+    word-spacing: 4px;
+    line-height: 20px;
+    text-indent: 10px;
+    text-decoration: bisque;
+    text-align: left;
+    text-transform: capitalize;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+}   
+a:link{
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    margin-top: 15px;
+    margin-left: 15px;
+}
+
+h1{
+    margin-left: 10px;
+    text-shadow: 10px 10px 5px grey;
+    color: beige;
+    font-size: 24px;
+    background: rgba(145, 95, 55, 0);
+    width: 100%;
+    background-color: blueviolet;
+    border-radius: 10px;
+    padding: 20px;
+}
+.fav-list{
+    border-width: 2px;
+    border-style: solid;
+    border-radius: 10px;
+    border-color: azure;
+    margin-left: 600px;
+    margin-top: -120px;
+    padding-top: 15px;
+    padding-bottom: 15px;
+    list-style-type: none;
+    background: azure;
+}
+.fav-list li{
+    display: inline;
+}
+.fav-list a{
+    display: inline-block;
+    padding: 15px 30px;
+    color: black;
+    text-decoration: none;
+    
+    border-bottom: 2px solid transparent;
+
+    transition: color 0.3s ease, background-color 0.3s ease;
+}
+.fav-list a:hover{
+    color: yellow;
+    border-color: yellow;
+}

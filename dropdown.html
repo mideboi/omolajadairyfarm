@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Mide College of Commputer Science</title>
+</head>
+<style>
+    @keyframes omolaja{
+        0%{
+            background: black;
+            color: white;
+        }
+        25%{
+            background: red;
+            color: turquoise;
+        }
+        50%{
+            background: black;
+            color: plum;
+        }
+        100%{
+            background: purple;
+            color: yellow;
+        }
+    }
+    body{
+        animation: omolaja 5s ease-in 2s infinite alternate-reverse both;
+    }
+
+    @keyframes myball{
+        0%{
+            left: 0px;
+            top: 0px;
+            background: red;
+        }
+        25%{
+            left: 300px;
+            top: 0px;
+            background: yellow;
+        }
+        50%{
+            left: 300px;
+            top: 200px;
+            background: black;
+        }
+        75%{
+            left: 0px;
+            top: 200px;
+            background: cyan;
+        }
+        100%{
+            left: 0px;
+            top: 0px;
+            background: turquoise;
+        }
+        
+    }
+
+    #mycontainer{
+        width: 200px;
+        height: 200px;
+        border: 1px solid black;
+        border-radius: 100%;
+        position: relative;
+        /*animation: myball 20s ease-in 4s infinite alternate-reverse; */
+        /* opacity: 0.5; */
+        transition: background, 5s, ease 1s, width 5s, height 5s;
+    }
+
+    #mycontainer:hover{
+        background: red;
+        width: 300px;
+        height: 300px;
+    }
+
+    ul,ol{
+        list-style-type: none;
+    }
+
+    a:link, a:visited{
+        text-decoration: none;
+        font-size: 24px;
+    }
+    .dropdown{
+        position: relative;
+        left: 300px;
+    }
+
+    .dropmenu{
+        display: none;
+        position: absolute;
+        top: 100%;
+        z-index: 1000;
+        background: red;
+        width: 400px;
+        left: 0px;
+    }
+
+    .dropdown:hover .dropmenu{
+        display: inline-block;
+    }
+
+    .dropmenu li:hover{
+        background: cyan;
+    }
+</style>
+
+<body>
+    
+    <nav>
+        <ul>
+            <li class="dropdown"> 
+                <a href="#"> dropdown</a>
+            <ol class="dropmenu">
+                <li><a href="index.html"> Home</a></li>
+                <li><a href="buyfromus.html"> Product</a></li>
+                <li><a href="aboutus.html"> About Us</a></li>
+                <li><a href="contactus.html"> Contact </a></li>
+            </ol>
+            </li>
+        </ul><br><br><br><br><br><br>
+    </nav>
+    <div id="mycontainer">
+
+
+    </div>
+    <h1> Welcome to MCCS</h1>
+    <p> We're delighted and honored to have you here,
+        this is a school with strict discipline, well
+        educated and competent tutors', good computers,
+        greet skill acquisitions.
+    </p>
+    <h2> Things to look into </h2>
+    <ul> 
+        <li> Admission 
+            <ol>
+                <li> Check Admission Status </li>
+            </ol>
+        </li>
+        <li> Courses
+            <ol>
+                <li> Data Science </li>
+                <li> Data Analysis </li>
+                <li> Full Stack Development </li>
+                <li> Cyber Security </li>
+                <li> Mobile App Development </li>
+                <li> Web Development </li>
+                <li> Front-end Development</li>
+                <li> Back-end Development </li>
+                <li> Artific Intelligence and Machine Learning </li>
+            </ol>
+        </li>
+    </ul>
+</body>
+</html>
