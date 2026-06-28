@@ -36,7 +36,7 @@ p{
 a:link{
     display: inline-flex;
     align-items: center;
-    gap: 10px;
+    gap: 5px;
     text-decoration: none;
     margin-top: 15px;
     margin-left: 15px;
@@ -70,7 +70,7 @@ h1{
 }
 .fav-list a{
     display: inline-block;
-    padding: 15px 30px;
+    padding: 15px 20px;
     color: black;
     text-decoration: none;
     
@@ -82,3 +82,89 @@ h1{
     color: yellow;
     border-color: yellow;
 }
+/* ==========================================================================
+           7. MEDIA QUERY RESPONSIVENESS BREAKPOINT (Mobile & Tablet Optimization)
+           ========================================================================== */
+        @media (max-width: 768px) {
+            .main-nav {
+                display: none; /* Hides horizontal nav items cleanly on mobile viewports */
+            }
+            
+            .hero-title {
+                font-size: 32px;
+            }
+            
+            .logo-grid {
+                gap: 32px;
+            }
+            
+            .features-grid {
+                grid-template-columns: repeat(1, 1fr); /* Reconfigures features grid to 1 column stack */
+                gap: 40px;
+            }
+        }
+        /* ==========================================================================
+   MEDIA QUERIES FOR PC SCREEN DISPLAYS (Desktop Enhancement)
+   ========================================================================== */
+@media (min-width: 1024px) {
+    :root {
+        --hero-title-size: 56px;
+        --section-heading-size: 42px;
+    }
+    .hero {
+        padding: 110px 0 80px 0;
+    }
+    .features-grid {
+        gap: 64px 40px; /* Gives elements more room on standard monitors */
+    }
+}
+
+/* ==========================================================================
+   MEDIA QUERIES FOR LARGE TV & ULTRA-WIDE DISPLAYS (4K / 1080p TV)
+   ========================================================================== */
+@media (min-width: 1920px) {
+    :root {
+        --container-max-width: 1600px; /* Allows layouts to expand on giant TVs */
+        --hero-title-size: 72px;
+        --section-heading-size: 52px;
+        --body-base-size: 18px; /* Increases readability from far away couch distances */
+    }
+    .hero {
+        max-width: 1100px;
+        padding: 160px 0 120px 0;
+    }
+    .icon-badge {
+        width: 42px;
+        height: 42px;
+        font-size: 18px;
+    }
+    .features-grid {
+        gap: 80px 64px;
+    }
+    .card-title {
+        font-size: 24px;
+    }
+    .card-description {
+        font-size: 16px;
+        max-width: 340px;
+    }
+}
+.dropdown{
+        position: relative;
+    }
+
+.dropmenu{
+        display: none;
+        position: absolute;
+        top: 100%;
+        z-index: 1000;
+        background: white;
+        width: 200px;
+        left: 0px;
+    }
+.dropdown:hover .dropmenu{
+        display: inline-block;
+    }
+.dropmenu li:hover{
+        background: cyan;
+    }

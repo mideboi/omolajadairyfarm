@@ -65,13 +65,17 @@
         position: relative;
         /*animation: myball 20s ease-in 4s infinite alternate-reverse; */
         /* opacity: 0.5; */
-        transition: background, 5s, ease 1s, width 5s, height 5s;
+        transition: background, 5s, ease 1s, width 5s, height 5s, transform 3s;
+        margin-left: 20px;
+        background: linear-gradient(blueviolet, turquoise);
     }
 
     #mycontainer:hover{
         background: red;
-        width: 300px;
-        height: 300px;
+        width: 200px;
+        height: 200px;
+        transform: rotate(360deg);
+        transform-origin: top left;
     }
 
     ul,ol{
@@ -104,6 +108,74 @@
     .dropmenu li:hover{
         background: cyan;
     }
+    /* ==========================================================================
+           7. MEDIA QUERY RESPONSIVENESS BREAKPOINT (Mobile & Tablet Optimization)
+           ========================================================================== */
+        @media (max-width: 768px) {
+            .main-nav {
+                display: none; /* Hides horizontal nav items cleanly on mobile viewports */
+            }
+            
+            .hero-title {
+                font-size: 32px;
+            }
+            
+            .logo-grid {
+                gap: 32px;
+            }
+            
+            .features-grid {
+                grid-template-columns: repeat(1, 1fr); /* Reconfigures features grid to 1 column stack */
+                gap: 40px;
+            }
+
+        /* ==========================================================================
+   MEDIA QUERIES FOR PC SCREEN DISPLAYS (Desktop Enhancement)
+   ========================================================================== */
+@media (min-width: 1024px) {
+    :root {
+        --hero-title-size: 56px;
+        --section-heading-size: 42px;
+    }
+    .hero {
+        padding: 110px 0 80px 0;
+    }
+    .features-grid {
+        gap: 64px 40px; /* Gives elements more room on standard monitors */
+    }
+}
+
+/* ==========================================================================
+   MEDIA QUERIES FOR LARGE TV & ULTRA-WIDE DISPLAYS (4K / 1080p TV)
+   ========================================================================== */
+@media (min-width: 1920px) {
+    :root {
+        --container-max-width: 1600px; /* Allows layouts to expand on giant TVs */
+        --hero-title-size: 72px;
+        --section-heading-size: 52px;
+        --body-base-size: 18px; /* Increases readability from far away couch distances */
+    }
+    .hero {
+        max-width: 1100px;
+        padding: 160px 0 120px 0;
+    }
+    .icon-badge {
+        width: 42px;
+        height: 42px;
+        font-size: 18px;
+    }
+    .features-grid {
+        gap: 80px 64px;
+    }
+    .card-title {
+        font-size: 24px;
+    }
+    .card-description {
+        font-size: 16px;
+        max-width: 340px;
+    }
+}
+        }
 </style>
 
 <body>
@@ -111,7 +183,7 @@
     <nav>
         <ul>
             <li class="dropdown"> 
-                <a href="#"> dropdown</a>
+                <a href="#"> dropdown <i fa fa-down-arrow></i></a>
             <ol class="dropmenu">
                 <li><a href="index.html"> Home</a></li>
                 <li><a href="buyfromus.html"> Product</a></li>
@@ -152,5 +224,6 @@
             </ol>
         </li>
     </ul>
+    
 </body>
 </html>

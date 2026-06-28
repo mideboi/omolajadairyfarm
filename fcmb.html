@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FCMB Online Business Banking - Responsive</title>
+    <style>
+        /* =======================================================
+           RAW INTERNAL CSS STYLING
+        ======================================================= */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+        body {
+            background-color: #fcfcfc;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Pure CSS Marquee Animation for Caveat */
+        .marquee-container {
+            width: 100%;
+            overflow: hidden;
+            background-color: #fff;
+            border-bottom: 1px solid #ddd;
+            padding: 8px 0;
+        }
+        .marquee-text {
+            display: inline-block;
+            white-space: nowrap;
+            font-weight: bold;
+            font-size: 14px;
+            color: #cc0000;
+            padding-left: 100%;
+            animation: marquee 20s linear infinite;
+        }
+        @keyframes marquee {
+            0% { transform: translate3d(0, 0, 0); }
+            100% { transform: translate3d(-100%, 0, 0); }
+        }
+
+        /* Header Brands */
+        header {
+            background-color: #fff;
+            padding: 10px 5%;
+            display: flex;
+            align-items: center;
+        }
+        .logo-box {
+            background-color: #5c258d;
+            color: #f5af19;
+            font-weight: bold;
+            padding: 10px 15px;
+            text-align: center;
+            border-radius: 4px;
+            font-size: 18px;
+        }
+
+        /* Navigation Banner */
+        .nav-banner {
+            background-color: #431270;
+            color: #fff;
+            min-height: 40px;
+            display: flex;
+            align-items: stretch;
+        }
+        .nav-tab {
+            background-color: #f5af19;
+            color: #111;
+            font-weight: bold;
+            font-size: 13px;
+            padding: 12px 25px;
+            display: flex;
+            align-items: center;
+        }
+
+        /* Main Content Grid Area */
+        main {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+        .welcome-text {
+            margin-bottom: 20px;
+        }
+        .welcome-text h5 {
+            color: #0076a3;
+            font-size: 14px;
+            margin-bottom: 2px;
+        }
+        .welcome-text h2 {
+            font-size: 28px;
+            color: #111;
+            margin-bottom: 8px;
+        }
+        .welcome-text p {
+            font-size: 12px;
+            color: #777;
+            margin-bottom: 4px;
+        }
+        .welcome-text p.alert {
+            color: #cc0000;
+            font-weight: bold;
+        }
+
+        /* Grid Wrapper for PC / TV Layout */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            align-items: start;
+        }
+
+        /* Form Frame Gradient Styling */
+        .form-frame-gradient {
+            background: linear-gradient(135deg, #5c258d 0%, #431270 100%);
+            padding: 25px;
+            border-radius: 4px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+        .login-card {
+            background: #fff;
+            padding: 25px;
+            border-radius: 4px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        .form-group input[type="text"],
+        .form-group input[type="password"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+            font-size: 14px;
+        }
+        .remember-me {
+            display: flex;
+            align-items: center;
+            font-size: 12px;
+            color: #444;
+            margin: 15px 0;
+        }
+        .remember-me input {
+            margin-right: 8px;
+        }
+        .form-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .btn-login {
+            background-color: #f5af19;
+            border: 1px solid #d49510;
+            color: #000;
+            font-weight: bold;
+            padding: 10px 24px;
+            cursor: pointer;
+            border-radius: 3px;
+            font-size: 14px;
+        }
+        .btn-login:hover {
+            background-color: #e09e12;
+        }
+        .register-link {
+            font-size: 13px;
+            color: #0076a3;
+            text-decoration: none;
+        }
+        .register-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Banner Ads & Trouble box elements */
+        .promo-banner {
+            background: linear-gradient(45deg, #a82482, #5c258d);
+            color: white;
+            padding: 30px;
+            border-radius: 4px;
+            min-height: 250px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .promo-banner h3 { font-size: 24px; margin-bottom: 10px; color: #f5af19; }
+        
+        .trouble-box {
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            padding: 25px;
+            border-radius: 4px;
+        }
+        .trouble-box h3 { font-size: 20px; margin-bottom: 15px; font-weight: normal; }
+        .trouble-box h3 em { font-style: italic; font-weight: bold; }
+        .trouble-box p { font-size: 13px; margin-bottom: 8px; color: #555; }
+        .btn-more {
+            background: #f5af19;
+            color: #000;
+            padding: 6px 12px;
+            border: none;
+            font-size: 11px;
+            font-weight: bold;
+            float: right;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        /* Footer Info Links Grid */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            margin-top: 30px;
+            background: #fff;
+            border: 1px solid #e0e0e0;
+        }
+        .info-block-orange {
+            background-color: #f5af19;
+            padding: 20px;
+            font-weight: bold;
+            color: #000;
+        }
+        .info-links-group {
+            padding: 25px;
+            font-size: 13px;
+        }
+        .info-links-group ul {
+            list-style: none;
+        }
+        .info-links-group ul li {
+            margin-bottom: 8px;
+        }
+        .info-links-group ul li a {
+            color: #0076a3;
+            text-decoration: none;
+        }
+
+        /* Global Footer */
+        footer {
+            background-color: #4a4a4a;
+            color: #ddd;
+            padding: 20px;
+            text-align: center;
+            font-size: 11px;
+            line-height: 1.5;
+            margin-top: 40px;
+        }
+
+        /* =======================================================
+            RESPONSIVE MEDIA QUERIES
+        ======================================================= */
+
+        /* 1. MOBILE LAYOUT (< 600px) - ONLY THE GRADIENT FORM FRAME SHOWS */
+        @media screen and (max-width: 599px) {
+            header, .nav-banner, .welcome-text, .promo-banner, .trouble-box, .info-grid, footer, .marquee-container {
+                display: none !important;
+            }
+            body {
+                background: #431270; 
+                padding: 15px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                min-height: 100vh;
+            }
+            main {
+                width: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* 2. TABLET LAYOUT (600px to 1024px) */
+        @media screen and (min-width: 600px) and (max-width: 1024px) {
+            .content-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .info-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        /* 3. PC LAYOUT (1025px to 1800px) */
+        @media screen and (min-width: 1025px) and (max-width: 1800px) {
+            .content-grid {
+                grid-template-columns: 350px 1fr 350px;
+            }
+            .info-grid {
+                grid-template-columns: 1.5fr 2fr 2fr 2fr;
+            }
+        }
+
+        /* 4. TV SCREENS (> 1800px) */
+        @media screen and (min-width: 1801px) {
+            body {
+                font-size: 18px;
+            }
+            main {
+                max-width: 1600px;
+            }
+            .content-grid {
+                grid-template-columns: 450px 1fr 450px;
+                gap: 40px;
+            }
+            .info-grid {
+                grid-template-columns: 1.5fr 2fr 2fr 2fr;
+            }
+            .marquee-text {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="marquee-container">
+        <div class="marquee-text">
+            Caveat: " This is a student project, not an attempt to clone the existing web page "
+        </div>
+    </div>
+
+    <header>
+        <div class="logo-box">FCMB</div>
+    </header>
+
+    <div class="nav-banner">
+        <div class="nav-tab">Online Business Banking</div>
+    </div>
+
+    <main>
+        
+        <section class="welcome-text">
+            <h5>Welcome To</h5>
+            <h2>FCMB Online</h2>
+            <p>Your User ID and Password are confidential. NEVER disclose them to anyone.</p>
+            <p class="alert">Your Session Timed Out ! Kindly Login Again To Use The Application</p>
+        </section>
+
+        <div class="content-grid">
+            
+            <div class="form-frame-gradient">
+                <div class="login-card">
+                    <form onsubmit="return false;">
+                        <div class="form-group">
+                            <label for="loginName">Login Name</label>
+                            <input type="text" id="loginName">
+                        </div>
+                        <div class="form-group">
+                            <label for="password">Password</label>
+                            <input type="password" id="password">
+                        </div>
+                        <div class="remember-me">
+                            <input type="checkbox" id="rememberMe">
+                            <label for="rememberMe">Remember Me</label>
+                        </div>
+                        <div class="form-actions"> 
+                            <button type="submit" class="btn-login">Login</button>
+                            <a href="#" class="register-link">Register</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="promo-banner">
+                <h3>Secure Transactions</h3>
+                <p>Experience seamless business banking directly from your workplace or home setup.</p>
+            </div>
+
+            <div class="trouble-box">
+                <h3>Having <em>Trouble</em> Logging In?</h3>
+                <p>Verify that your access credentials are correct. For further inquiries please contact your branch manager tool.</p>
+                <button class="btn-more">Read More</button>
+            </div>
+
+        </div> <div class="info-grid">
+            <div class="info-block-orange">
+                Quick Information Links
+            </div>
+            <div class="info-links-group">
+                <ul>
+                    <li><a href="#">Security Guidelines</a></li>
+                    <li><a href="#">Terms of Use</a></li>
+                </ul>
+            </div>
+            <div class="info-links-group">
+                <ul>
+                    <li><a href="#">Privacy Protocol</a></li>
+                    <li><a href="#">Help Center Desk</a></li>
+                </ul>
+            </div>
+            <div class="info-links-group">
+                <ul>
+                    <li><a href="#">Contact Services</a></li>
+                    <li><a href="#">Main Bank Site</a></li>
+                </ul>
+            </div>
+        </div>
+
+    </main> <footer>
+        <p>&copy; 2026 First City Monument Bank Ltd. All rights reserved. Built safely for educational parameters.</p>
+    </footer>
+
+</body>
+</html>
