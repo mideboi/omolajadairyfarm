@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - OMOLAJA DAIRY FARM</title>
+    <link rel="icon" href="images/image_fa3cebfa.png" type="image/jpg">
+    <style>
+        /* ==========================================================================
+           1. CORE VARIABLES & BASE STYLES
+           ========================================================================== */
+        :root {
+            --banner-height: 400px;
+            --hero-title-size: 36px;
+            --hero-desc-size: 18px;
+            --body-text-size: 16px;
+            --list-padding: 0 20px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+            background-color: aliceblue;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* ==========================================================================
+           2. HEADER & NAVIGATION BLOCK (Consistent with Home Page)
+           ========================================================================== */
+        .barrister {
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(135deg, #6a1b9a, #8e24aa);
+            padding: 14px 20px;
+            margin: 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+        }
+
+        .barrister a {
+            text-decoration: none;
+        }
+
+        .brand-link {
+            display: flex;
+            align-items: center;
+            min-width: 0;
+            min-height: 50px;
+        }
+
+        .brand-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+            flex-wrap: nowrap;
+        }
+
+        h1 {
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
+            color: beige;
+            font-size: clamp(1rem, 2vw, 1.45rem);
+            line-height: 1.2;
+            overflow-wrap: anywhere;
+        }
+
+        .logo-img {
+            border-radius: 50%;
+            border: 2px solid beige;
+            object-fit: cover;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.3s ease;
+            width: 50px;
+            height: 50px;
+            flex-shrink: 0;
+        }
+
+        .barrister a:hover .logo-img {
+            transform: rotate(-8deg) scale(1.15);
+            border-color: #fff;
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 4px;
+            border: 0;
+            background: transparent;
+            cursor: pointer;
+            padding: 6px;
+            flex-shrink: 0;
+        }
+
+        .menu-toggle span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: #fff;
+            border-radius: 2px;
+        }
+
+        .fav-list {
+            margin: 0;
+            padding: 8px;
+            list-style-type: none;
+            background: rgba(255, 255, 255, 0.92);
+            border-radius: 999px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .fav-list li {
+            display: inline-flex;
+        }
+
+        .fav-list a {
+            display: block;
+            padding: 10px 12px;
+            color: #4a148c;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s ease, background-color 0.3s ease;
+            border-radius: 999px;
+        }
+
+        .fav-list a:hover {
+            color: white;
+            background: linear-gradient(135deg, #ff7043, #ef5350);
+        }
+
+        /* --- Dropdown Container System --- */
+        .dropdown {
+            position: relative;
+            width: max-content;
+        }
+
+        .dropmenu {
+            position: absolute;
+            top: calc(100% + 6px);
+            left: 0;
+            display: none;
+            list-style-type: none;
+            padding: 3px;
+            margin: 0;
+            background-color: white;
+            width: max-content;
+            box-shadow: 0px 4px 12px rgba(0,0,0,0.15);
+            z-index: 9999;
+            border-radius: 2px;
+            border: 1px solid #b58be3;
+        }
+
+        .dropdown:hover .dropmenu,
+        .dropdown.open .dropmenu {
+            display: block;
+        }
+
+        .dropmenu li {
+            display: block;
+            width: 100%;
+            margin: 0;
+            padding: 0;
+        }
+
+        .dropmenu li a {
+            display: inline-block;
+            width: auto;
+            padding: 2px 5px;
+            margin: 0;
+            color: black;
+            font-size: 14px;
+            white-space: nowrap;
+            background-color: transparent;
+            border-radius: 0;
+            text-align: left;
+        }
+
+        .dropmenu li:hover {
+            background: #e1f5fe;
+            border-radius: 2px;
+        }
+
+        .dropmenu li:hover a {
+            color: black;
+        }
+
+        /* ==========================================================================
+           3. HERO BANNER WITH TEXT OVERLAY
+           ========================================================================== */
+        .hero-banner {
+            position: relative;
+            width: 100%;
+            height: var(--banner-height);
+            background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.7)), url('images/images (1).jpeg'); /* Change to your about background image */
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            box-sizing: border-box;
+        }
+
+        .hero-banner h2 {
+            color: #ffffff;
+            font-size: var(--hero-title-size);
+            margin: 0 0 15px 0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.7);
+        }
+
+        .hero-banner p {
+            color: #ffebd7;
+            font-size: var(--hero-desc-size);
+            max-width: 600px;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6);
+            line-height: 1.4;
+        }
+
+        /* ==========================================================================
+           4. PRODUCT GRID & STORY CODES
+           ========================================================================== */
+        .content-area {
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .product-block {
+            background: white;
+            padding: 20px;
+            margin-bottom: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            box-sizing: border-box;
+            transition: box-shadow 0.3s ease, transform 0.3s ease;
+        }
+
+        .content-area p {
+            color: blueviolet;
+            font-size: var(--body-text-size);
+            line-height: 1.5;
+            font-family: 'Lucida Sans', Geneva, Verdana, sans-serif;
+            margin-top: 10px;
+            margin-bottom: 15px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .image-frame {
+            width: 100%;
+            height: 190px;
+            overflow: hidden; 
+            border-radius: 8px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            background-color: #f0f0f0;
+        }
+
+        .image-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease-in-out, filter 0.4s ease-in-out;
+        }
+
+        .product-block:hover .image-frame img {
+            transform: scale(1.07);
+            filter: brightness(1.03);
+        }
+        
+        .product-block:hover {
+            box-shadow: 0 6px 15px rgba(138, 43, 226, 0.15);
+            transform: translateY(-2px);
+        }
+
+        /* ==========================================================================
+           5. RAW CSS INTERACTIVE "ABOUT US" INTERACTIVE SECTION (White Hover & Black Text)
+           ========================================================================== */
+        .about-interactive-box {
+            background-color: #3b1175 !important; /* Matches your core purple branding naturally */
+            color: #ffffff !important;
+            padding: 45px 30px !important;
+            margin: 40px auto !important;
+            max-width: 1200px !important;
+            border-radius: 16px !important;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15) !important;
+            text-align: center !important;
+            transition: background-color 0.5s ease, color 0.5s ease, transform 0.4s ease !important;
+        }
+
+        /* The magic key effect: turns clean white with crisp black text on hover */
+        .about-interactive-box:hover {
+            background-color: #ffffff !important;
+            color: #000000 !important;
+            transform: translateY(-3px) !important;
+        }
+
+        .about-interactive-box h3 {
+            font-size: 1.8rem !important;
+            margin-bottom: 15px !important;
+            text-transform: uppercase;
+        }
+
+        .about-interactive-box p {
+            font-size: 1.1rem !important;
+            line-height: 1.6 !important;
+            max-width: 800px !important;
+            margin: 0 auto !important;
+        }
+
+        /* ==========================================================================
+           6. ADAPTIVE RESPONSIVENESS MEDIA QUERIES
+           ========================================================================== */
+        @media (min-width: 768px) {
+            .barrister {
+                padding: 12px 30px;
+            }
+
+            .brand-container {
+                margin-bottom: 0;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .fav-list {
+                display: flex;
+                flex-direction: row;
+                align-items: center;
+                gap: 5px;
+                padding: 5px;
+                background: rgba(255, 255, 255, 0.92);
+                border-radius: 999px;
+            }
+
+            .fav-list li {
+                display: inline-flex;
+            }
+
+            .dropmenu {
+                top: 100%;
+                left: 0;
+                width: 200px;
+            }
+
+            :root {
+                --banner-height: 450px;
+                --hero-title-size: 46px;
+                --hero-desc-size: 22px;
+                --body-text-size: 17px;
+                --list-padding: 0 30px;
+            }
+
+            .image-frame {
+                height: 220px;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .barrister {
+                align-items: center;
+                padding: 12px 14px;
+                grid-template-columns: auto 1fr auto;
+            }
+
+            .brand-link {
+                width: auto;
+            }
+
+            .brand-container {
+                width: auto;
+                flex-wrap: nowrap;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .fav-list {
+                display: none;
+                width: 100%;
+                grid-column: 1 / -1;
+                flex-direction: column;
+                align-items: stretch;
+                padding: 12px;
+                border-radius: 12px;
+                background: #fff;
+                box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+                margin-top: 8px;
+            }
+
+            .fav-list.active {
+                display: flex;
+            }
+
+            .fav-list li,
+            .fav-list a,
+            .dropdown {
+                width: 100%;
+            }
+
+            .fav-list a {
+                padding: 10px 12px;
+            }
+
+            .dropdown .dropmenu {
+                position: static;
+                margin-top: 6px;
+                width: 100%;
+                background: #f6f0ff;
+                box-shadow: none;
+                border-radius: 2px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .barrister {
+                padding: 10px 12px 12px;
+            }
+
+            h1 {
+                font-size: clamp(0.88rem, 3.4vw, 1rem);
+            }
+
+            .hero-banner {
+                min-height: 280px;
+                padding: 54px 14px;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            :root {
+                --banner-height: 500px;
+                --hero-title-size: 56px;
+                --hero-desc-size: 24px;
+                --body-text-size: 18px;
+            }
+            .content-area {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 25px;
+            }
+        }
+
+        @media (min-width: 1920px) {
+            :root {
+                --banner-height: 650px;
+                --hero-title-size: 76px;
+                --hero-desc-size: 32px;
+                --body-text-size: 22px;
+            }
+            .content-area {
+                max-width: 1600px;
+                gap: 40px;
+            }
+            .image-frame {
+                height: 280px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation Section -->
+    <div class="barrister">
+        <a href="index.html" class="brand-link">
+            <div class="brand-container">
+                <img class="logo-img" src="images/image_fa3cebfa.png" width="50" height="50" alt="Omolaja Farm Logo" />
+                <h1>Welcome to Omolaja Dairy Farm</h1>
+            </div>
+        </a>
+
+        <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <ul class="fav-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html" target="tab">About Us</a></li>
+            <li><a href="bit.html" target="tab">bit</a></li>
+            <li><a href="buy.html" target="tab">buy</a></li>
+            <li class="dropdown">
+                <a href="contact.html">contact ▾</a>
+                <ol class="dropmenu">
+                    <li><a href="fcmb.html" target="tab">fcmb</a></li>
+                </ol>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Hero Banner Section -->
+    <div class="hero-banner">
+        <h2>Our Story & Heritage</h2>
+        <p>Discover the passion, hard work, and values behind Omolaja Dairy Farm. Nurturing livestock and serving generation-pure dairy choices daily.</p>
+    </div>
+
+    <!-- Main Content Area Container -->
+    <div class="content-area">
+        
+        <!-- Block 1: Our Mission -->
+        <div class="product-block">
+            <div class="image-frame">
+                <img src="images/images (2).jpeg" alt="Omolaja Farm Mission and Value Layout" />
+            </div>
+            <p>Our Core Mission</p>
+            <p style="color: #555; font-weight: normal; font-family: sans-serif;">
+                At Omolaja Dairy Farm, we are dedicated to setting the golden standard in organic agriculture. We aim to supply unadulterated, highly nutritious milk and dairy components while practicing sustainable farming methods that protect our herd and lands.
+            </p>
+        </div>
+
+        <!-- Block 2: Our Pastures -->
+        <div class="product-block">
+            <div class="image-frame">
+                <img src="images/images (3).jpeg" alt="Green Open Pastures of Omolaja" />
+            </div>
+            <p>100% Organic Pastures</p>
+            <p style="color: #555; font-weight: normal; font-family: sans-serif;">
+                Great milk begins with healthy, happy cows. Our livestock grazes freely across lush green pastures, entirely clear of harmful chemicals or manufactured hormones. This open lifestyle results in exceptionally creamy farm yields.
+            </p>
+        </div>
+        
+    </div>
+
+    <!-- Raw CSS Highlight Section (White Hover Background & Black Text Effect) -->
+    <div class="about-interactive-box">
+        <h3>Why Choose Omolaja Dairy Farm?</h3>
+        <p>
+            We blend traditional farming knowledge with modern health standards. Every bottle of milk, cup of yogurt, and fresh snack we craft represents our strict promise to you: pure taste, total transparency, and premium quality from our pasture straight to your family's table.
+        </p>
+    </div>
+
+    <!-- Footer Block -->
+    <footer>
+        <p style="text-align: center; padding: 15px; background-color: blueviolet; color: beige; margin: 0;">
+            &copy; 2026 Omolaja Dairy Farm. All rights reserved.
+        </p>
+    </footer>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const toggleButton = document.querySelector('.menu-toggle');
+        const navLinks = document.querySelector('.fav-list');
+        const dropdown = document.querySelector('.dropdown');
+
+        if (toggleButton && navLinks) {
+            toggleButton.addEventListener('click', () => {
+                const isOpen = navLinks.classList.toggle('active');
+                toggleButton.setAttribute('aria-expanded', String(isOpen));
+                if (window.innerWidth <= 900) {
+                    navLinks.style.display = isOpen ? 'flex' : 'none';
+                }
+            });
+        }
+
+        if (dropdown) {
+            dropdown.addEventListener('click', (event) => {
+                if (window.innerWidth <= 900) {
+                    event.preventDefault();
+                    dropdown.classList.toggle('open');
+                }
+            });
+        }
+    });
+</script>
+
+</body>
+</html>

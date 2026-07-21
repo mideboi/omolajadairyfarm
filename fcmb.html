@@ -19,6 +19,46 @@
             color: #333;
             overflow-x: hidden;
         }
+               .fav-list {
+            margin: 0;
+            padding: 8px;
+            list-style-type: none;
+            display: inline;
+            flex-direction: column; 
+            gap: 2px;
+        }
+
+        .fav-list a {
+            display: block;
+            padding: 10px 12px;
+            color: black;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border-radius: 5px;
+        }
+
+        .fav-list a:hover {
+            color: white; 
+            background-color: rgba(243, 49, 49, 0.1);
+        }
+
+        /* --- Dropdown Container System --- */
+        .dropdown { position: relative; width: max-content; }
+        .dropmenu {
+            position: absolute; top: 100%; left: 80px !important;
+            display: none; list-style-type: none; padding: 4px 0px; margin: 0 !important;   
+            background-color: white; width: 140px; box-shadow: 0px 4px 12px rgba(0,0,0,0.15);
+            z-index: 9999; border-radius: 6px;
+        }
+        .dropdown:hover .dropmenu { display: block !important; }
+        .dropmenu li { display: block !important; width: 100% !important; margin: 0 !important; padding: 0px !important;}
+        .dropmenu li a {
+            display: block; width: 100% !important; padding: 10px 16px !important; margin: 0 !important;
+            color: black !important; font-size: 14px; white-space: nowrap; background-color: transparent; border-radius: 4px;
+        }
+        .dropmenu li:hover { background: cyan; }
+
 
         /* Pure CSS Marquee Animation for Caveat */
         .marquee-container {
@@ -324,6 +364,19 @@
     </style>
 </head>
 <body>
+    <ul class="fav-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html" target="tab">About us</a></li>
+            <li><a href="bit.html" target="tab">Bit</a></li>
+            <li><a href="buy.html" target="tab">Buy</a></li>
+            <li class="dropdown"> 
+                <a href="contact.html">Contact ▾</a>
+                <ol class="dropmenu">
+                    <li><a href="fcmb.html" target="tab">FCMB</a></li>
+                </ol>
+            </li>
+        </ul>
+    </div>
 
     <div class="marquee-container">
         <div class="marquee-text">

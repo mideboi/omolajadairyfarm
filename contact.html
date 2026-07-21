@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - OMOLAJA DAIRY FARM</title>
+    <link rel="icon" href="images/image_fa3cebfa.png" type="image/jpg">
+    <style>
+        /* ==========================================================================
+           1. CORE VARIABLES & BASE STYLES
+           ========================================================================== */
+        :root {
+            --banner-height: 350px;
+            --hero-title-size: 36px;
+            --hero-desc-size: 18px;
+            --body-text-size: 16px;
+        }
+
+        body {
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+            background-color: aliceblue;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* ==========================================================================
+           2. HEADER & NAVIGATION BLOCK
+           ========================================================================== */
+        .barrister {
+            display: flex;
+            flex-direction: column; 
+            background-color: blueviolet;
+            padding: 12px 15px;
+            margin: 0;
+        }
+
+        .barrister a { text-decoration: none; }
+
+        .brand-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
+            color: beige;
+            font-size: 22px;
+        }
+
+        .logo-img {
+            border-radius: 50%;
+            border: 2px solid beige;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .barrister a:hover .logo-img {
+            transform: rotate(-8deg) scale(1.15);
+        }
+
+        .fav-list {
+            margin: 0;
+            padding: 8px;
+            list-style-type: none;
+            display: flex;
+            flex-direction: column; 
+            gap: 2px;
+        }
+
+        .fav-list a {
+            display: block;
+            padding: 10px 12px;
+            color: black;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border-radius: 5px;
+        }
+
+        .fav-list a:hover {
+            color: white; 
+            background-color: rgba(243, 49, 49, 0.1);
+        }
+
+        /* --- Dropdown Container System --- */
+        .dropdown { position: relative; width: max-content; }
+        .dropmenu {
+            position: absolute; top: 100%; right: 80px !important;
+            display: none; list-style-type: none; padding: 4px 0px; margin: 0 !important;   
+            background-color: white; width: max-content !important; box-shadow: 0px 4px 12px rgba(0,0,0,0.15);
+            z-index: 9999; border-radius: 6px;
+        }
+        .dropdown:hover .dropmenu { display: block !important; }
+        .dropmenu li { display: block !important; width: max-content !important; margin: 0 !important; padding: 0 !important;}
+        .dropmenu li a {
+            display: block; width: max-content !important; padding: 4px 10px !important; margin: 0 !important;
+            color: black !important; font-size: 14px; white-space: nowrap; background-color: transparent; border-radius: 4px; text-align: left;
+        }
+        .dropmenu li:hover { background: cyan; border-radius: 4px;}
+
+        /* ==========================================================================
+           3. HERO BANNER
+           ========================================================================== */
+        .hero-banner {
+            width: 100%;
+            height: var(--banner-height);
+            background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.6)), url('images/contact.jpeg.jpg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            box-sizing: border-box;
+        }
+
+        .hero-banner h2 {
+            color: #ffffff;
+            font-size: var(--hero-title-size);
+            margin: 0 0 15px 0;
+            text-transform: uppercase;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.7);
+        }
+
+        /* ==========================================================================
+           4. CONTACT INTERACTIVE LAYOUT (Split Form & Cards)
+           ========================================================================== */
+        .contact-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+            box-sizing: border-box;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+
+        /* Contact Details Cards Stacked */
+        .contact-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px rgba(138, 43, 226, 0.15);
+        }
+
+        .card h3 {
+            margin: 0 0 10px 0;
+            color: blueviolet;
+            font-size: 1.3rem;
+        }
+
+        .card p {
+            margin: 0;
+            font-size: 1.1rem;
+            color: #555;
+            font-weight: bold;
+        }
+
+        /* Modern Form Container */
+        .form-box {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .form-box h3 {
+            margin: 0 0 20px 0;
+            color: #4a148c;
+            border-bottom: 2px solid blueviolet;
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #4a148c;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-family: sans-serif;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: blueviolet;
+            outline: none;
+        }
+
+        .submit-btn {
+            background-color: blueviolet;
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            background-color: #4a148c;
+        }
+
+        /* ==========================================================================
+           5. MEDIA QUERIES
+           ========================================================================== */
+        @media (min-width: 768px) {
+            .barrister { flex-direction: row; justify-content: space-between; align-items: center; padding: 12px 30px; }
+            .brand-container { margin-bottom: 0; }
+            h1 { font-size: 24px; }
+            .fav-list { flex-direction: row; align-items: center; gap: 5px; padding: 5px; }
+            .fav-list li { display: inline; }
+            .dropmenu { position: absolute; top: 100%; left: 0; width: 200px; }
+            :root { --banner-height: 400px; --hero-title-size: 46px; }
+            .contact-container { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation Section -->
+    <div class="barrister">
+        <a href="index.html">
+            <div class="brand-container">
+                <img class="logo-img" src="images/image_fa3cebfa.png" width="50" height="50" alt="Omolaja Farm Logo" />
+                <h1>Welcome to Omolaja Dairy Farm</h1>
+            </div>
+        </a>
+        <ul class="fav-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html" target="tab">About Us</a></li>
+            <li><a href="bit.html" target="tab">Bit</a></li>
+            <li><a href="buy.html" target="tab">Buy</a></li>
+            <li class="dropdown"> 
+                <a href="contact.html">Contact ▾</a>
+                <ol class="dropmenu">
+                    <li><a href="fcmb.html" target="tab">FCMB</a></li>
+                </ol>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Hero Banner Section -->
+    <div class="hero-banner">
+        <h2>Get In Touch</h2>
+    </div>
+
+    <!-- Main Content Container -->
+    <div class="contact-container">
+        
+        <!-- Interactive Direct-Click Contact Cards -->
+        <div class="contact-cards">
+            <a href="https://wa.me/2348106390463" target="_blank" class="card" style="border-left: 5px solid #25D366;">
+                <h3>Chat on WhatsApp</h3>
+                <p>08106390463</p>
+            </a>
+
+            <a href="tel:09023994434" class="card" style="border-left: 5px solid blueviolet;">
+                <h3>Call Direct Line</h3>
+                <p>09023994434</p>
+            </a>
+
+            <a href="mailto:mideboi2023@gmail.com" class="card" style="border-left: 5px solid #EA4335;">
+                <h3>Official Email Address</h3>
+                <p>mideboi2023@gmail.com</p>
+            </a>
+        </div>
+
+        <!-- Message Box Form -->
+        <div class="form-box">
+            <h3>Send A Message</h3>
+            <form action="#" method="POST">
+                <div class="form-group">
+                    <label for="name">Your Name</label>
+                    <input type="text" id="name" required placeholder="Enter full name">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" required placeholder="name@example.com">
+                </div>
+                <div class="form-group">
+                    <label for="msg">Message Details</label>
+                    <textarea id="msg" rows="5" required placeholder="How can Omolaja Dairy Farm help you today?"></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Send Inquiries</button>
+            </form>
+        </div>
+
+    </div>
+
+    <footer>
+        <p style="text-align: center; padding: 15px; background-color: blueviolet; color: beige; margin: 0;">
+            &copy; 2026 Omolaja Dairy Farm. All rights reserved.
+        </p>
+    </footer>
+
+</body>
+</html>

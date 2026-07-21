@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buy From Us - OMOLAJA DAIRY FARM</title>
+    <link rel="icon" href="images/image_fa3cebfa.png" type="image/jpg">
+    <style>
+        /* ==========================================================================
+           1. CORE VARIABLES & BASE STYLES
+           ========================================================================== */
+        :root {
+            --banner-height: 350px;
+            --hero-title-size: 36px;
+            --body-text-size: 16px;
+        }
+
+        body {
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+            background-color: aliceblue;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* ==========================================================================
+           2. HEADER & NAVIGATION BLOCK
+           ========================================================================== */
+        .barrister {
+            display: flex;
+            flex-direction: column; 
+            background-color: blueviolet;
+            padding: 12px 15px;
+            margin: 0;
+        }
+
+        .barrister a { text-decoration: none; }
+
+        .brand-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
+            color: beige;
+            font-size: 22px;
+        }
+
+        .logo-img {
+            border-radius: 50%;
+            border: 2px solid beige;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .barrister a:hover .logo-img {
+            transform: rotate(-8deg) scale(1.15);
+        }
+
+        .fav-list {
+            margin: 0;
+            padding: 8px;
+            list-style-type: none;
+            display: flex;
+            flex-direction: column; 
+            gap: 2px;
+        }
+
+        .fav-list a {
+            display: block;
+            padding: 10px 12px;
+            color: black;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border-radius: 5px;
+        }
+
+        .fav-list a:hover {
+            color: white; 
+            background-color: rgba(243, 49, 49, 0.1);
+        }
+
+        /* --- Dropdown Container System --- */
+        .dropdown { position: relative; width: max-content; }
+        .dropmenu {
+            position: absolute; top: 100%; right: 80px !important;
+            display: none; list-style-type: none; padding: 4px 0px; margin: 0 !important;   
+            background-color: white; width: max-content !important; box-shadow: 0px 4px 12px rgba(0,0,0,0.15);
+            z-index: 9999; border-radius: 6px;
+        }
+        .dropdown:hover .dropmenu { display: block !important; }
+        .dropmenu li { display: block !important; width: max-content !important; margin: 0 !important; padding: 0 !important;}
+        .dropmenu li a {
+            display: block; width: max-content !important; padding: 4px 10px !important; margin: 0 !important;
+            color: black !important; font-size: 14px; white-space: nowrap; background-color: transparent; border-radius: 4px; text-align: left;
+        }
+        .dropmenu li:hover { background: cyan; border-radius: 4px;}
+
+        /* ==========================================================================
+           3. HERO BANNER
+           ========================================================================== */
+        .hero-banner {
+            width: 100%;
+            height: var(--banner-height);
+            background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1528498033373-3c6c08e93d79?auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            box-sizing: border-box;
+        }
+
+        .hero-banner h2 {
+            color: #ffffff;
+            font-size: var(--hero-title-size);
+            margin: 0;
+            text-transform: uppercase;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.7);
+        }
+
+        /* ==========================================================================
+           4. PRODUCT GALLERY CATALOG LAYOUT
+           ========================================================================== */
+        .catalog-headline {
+            text-align: center;
+            color: blueviolet;
+            font-size: 1.8rem;
+            margin: 40px 0 10px 0;
+        }
+
+        .catalog-container {
+            max-width: 1200px;
+            margin: 0 auto 50px auto;
+            padding: 20px;
+            box-sizing: border-box;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+
+        .item-card {
+            background: white;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .item-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 25px rgba(138, 43, 226, 0.2);
+        }
+
+        .item-frame {
+            width: 100%;
+            height: 240px;
+            overflow: hidden;
+            background-color: #f7f7f7;
+        }
+
+        .item-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .item-card:hover .item-frame img {
+            transform: scale(1.08);
+        }
+
+        .item-info {
+            padding: 20px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .item-info h3 {
+            margin: 0 0 10px 0;
+            color: #4a148c;
+            font-size: 1.4rem;
+        }
+
+        .item-info p {
+            margin: 0 0 20px 0;
+            color: #666;
+            font-family: sans-serif;
+            font-size: 0.95rem;
+            line-height: 1.4;
+            flex-grow: 1;
+        }
+
+        .order-btn {
+            display: inline-block;
+            background-color: #25D366;
+            color: white;
+            text-decoration: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+
+        .order-btn:hover {
+            background-color: #1ebd59;
+        }
+
+        /* ==========================================================================
+           5. MEDIA QUERIES
+           ========================================================================== */
+        @media (min-width: 768px) {
+            .barrister { flex-direction: row; justify-content: space-between; align-items: center; padding: 12px 30px; }
+            .brand-container { margin-bottom: 0; }
+            h1 { font-size: 24px; }
+            .fav-list { flex-direction: row; align-items: center; gap: 5px; padding: 5px; }
+            .fav-list li { display: inline; }
+            .dropmenu { position: absolute; top: 100%; left: 0; width: 200px; }
+            :root { --banner-height: 400px; --hero-title-size: 46px; }
+            .catalog-container { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (min-width: 1024px) {
+            .catalog-container { grid-template-columns: repeat(3, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation Section -->
+    <div class="barrister">
+        <a href="index.html">
+            <div class="brand-container">
+                <img class="logo-img" src="images/image_fa3cebfa.png" width="50" height="50" alt="Omolaja Farm Logo" />
+                <h1>Welcome to Omolaja Dairy Farm</h1>
+            </div>
+        </a>
+        <ul class="fav-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html" target="tab">About Us</a></li>
+            <li><a href="bit.html" target="tab">bit</a></li>
+            <li><a href="buy.html" target="tab">buy</a></li>
+            <li class="dropdown"> 
+                <a href="contact.html">contact ▾</a>
+                <ol class="dropmenu">
+                    <li><a href="fcmb.html" target="tab">fcmb</a></li>
+                </ol>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Hero Banner Section -->
+    <div class="hero-banner">
+        <h2>Fresh Catalog Marketplace</h2>
+    </div>
+
+    <h2 class="catalog-headline">Select Our Premium Dairy Products</h2>
+
+    <!-- Main Dynamic Products Grid -->
+    <div class="catalog-container">
+        
+        <!-- Card 1: Fresh Cow Milk -->
+        <div class="item-card">
+            <div class="item-frame">
+                <img src="https://images.unsplash.com/photo-1563636619-e9143da7973b?auto=format&fit=crop&w=500&q=80" alt="Fresh Omolaja Organic Whole Milk Bottle">
+            </div>
+            <div class="item-info">
+                <h3>Fresh Whole Milk</h3>
+                <p>Pure, organic creamy whole milk obtained straight from our grass-fed cattle pastures daily.</p>
+                <a href="https://wa.me/2348106390463?text=Hello%20Omolaja%20Dairy%20Farm,%20I%20want%20to%20order%20your%20Fresh%20Whole%20Milk" target="_blank" class="order-btn">Order via WhatsApp</a>
+            </div>
+        </div>
+
+        <!-- Card 2: Premium Thick Yogurt -->
+        <div class="item-card">
+            <div class="item-frame">
+                <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=500&q=80" alt="Thick Creamy Yogurt Mix Container">
+            </div>
+            <div class="item-info">
+                <h3>Creamy Greek Yogurt</h3>
+                <p>Richly texturized, premium cultured yogurt serving a healthy boost of proteins and active live probiotics.</p>
+                <a href="https://wa.me/2348106390463?text=Hello%20Omolaja%20Dairy%20Farm,%20I%20want%20to%20order%20your%20Creamy%20Greek%20Yogurt" target="_blank" class="order-btn">Order via WhatsApp</a>
+            </div>
+        </div>
+
+        <!-- Card 3: Flavored Sweet Milks -->
+        <div class="item-card">
+            <div class="item-frame">
+                <img src="https://images.unsplash.com/photo-1553456558-aff63285bdd1?auto=format&fit=crop&w=500&q=80" alt="Artisan Flavored Chocolate and Strawberry Milk bottles">
+            </div>
+            <div class="item-info">
+                <h3>Rich Chocolate Milk</h3>
+                <p>The perfect blend of high-grade organic cocoa and our farm-fresh whole milk, sweetened to pure perfection.</p>
+                <a href="https://wa.me/2348106390463?text=Hello%20Omolaja%20Dairy%20Farm,%20I%20want%20to%20order%20your%20Rich%20Chocolate%20Milk" target="_blank" class="order-btn">Order via WhatsApp</a>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p style="text-align: center; padding: 15px; background-color: blueviolet; color: beige; margin: 0;">
+            &copy; 2026 Omolaja Dairy Farm. All rights reserved.
+        </p>
+    </footer>
+
+</body>
+</html>

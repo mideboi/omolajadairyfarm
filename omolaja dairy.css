@@ -1,170 +1,131 @@
-body{
-    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
-    padding: 20px 15px;
-    background-color: aliceblue;
-    color: rgb( 235, 185, 135);
-
-}
-ul, ol, dl{
-    margin-bottom: 20px;
-    line-height: 1.4;
-    color: blueviolet;
-    box-sizing: border-box;
-    padding: 20px;
-}
-ul li a{
-    color: blue;
-    font-weight: bold;
-    text-decoration: none;
-    box-sizing: border-box;
-    border-radius: 10px;
-    padding: 10px;
-}
-p{
-    color: blueviolet;
-    font-size: 20px;
-    direction: ltr;
-    letter-spacing: 2px;
-    word-spacing: 4px;
-    line-height: 20px;
-    text-indent: 10px;
-    text-decoration: bisque;
-    text-align: left;
-    text-transform: capitalize;
-    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
-}   
-a:link{
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    text-decoration: none;
-    margin-top: 15px;
-    margin-left: 15px;
-}
-
-h1{
-    margin-left: 10px;
-    text-shadow: 10px 10px 5px grey;
-    color: beige;
-    font-size: 24px;
-    background: rgba(145, 95, 55, 0);
-    width: 100%;
-    background-color: blueviolet;
-    border-radius: 10px;
-    padding: 20px;
-}
-.fav-list{
-    border-width: 2px;
-    border-style: solid;
-    border-radius: 10px;
-    border-color: azure;
-    margin-left: 600px;
-    margin-top: -120px;
-    padding-top: 15px;
-    padding-bottom: 15px;
-    list-style-type: none;
-    background: azure;
-}
-.fav-list li{
-    display: inline;
-}
-.fav-list a{
-    display: inline-block;
-    padding: 15px 20px;
-    color: black;
-    text-decoration: none;
-    
-    border-bottom: 2px solid transparent;
-
-    transition: color 0.3s ease, background-color 0.3s ease;
-}
-.fav-list a:hover{
-    color: yellow;
-    border-color: yellow;
-}
-/* ==========================================================================
-           7. MEDIA QUERY RESPONSIVENESS BREAKPOINT (Mobile & Tablet Optimization)
-           ========================================================================== */
-        @media (max-width: 768px) {
-            .main-nav {
-                display: none; /* Hides horizontal nav items cleanly on mobile viewports */
-            }
-            
-            .hero-title {
-                font-size: 32px;
-            }
-            
-            .logo-grid {
-                gap: 32px;
-            }
-            
-            .features-grid {
-                grid-template-columns: repeat(1, 1fr); /* Reconfigures features grid to 1 column stack */
-                gap: 40px;
-            }
+ .barrister {
+            display: flex;
+            flex-direction: column; 
+            background-color: blueviolet;
+            padding: 12px 15px;
+            margin: 0;
         }
-        /* ==========================================================================
-   MEDIA QUERIES FOR PC SCREEN DISPLAYS (Desktop Enhancement)
-   ========================================================================== */
-@media (min-width: 1024px) {
-    :root {
-        --hero-title-size: 56px;
-        --section-heading-size: 42px;
-    }
-    .hero {
-        padding: 110px 0 80px 0;
-    }
-    .features-grid {
-        gap: 64px 40px; /* Gives elements more room on standard monitors */
-    }
+
+        .barrister a {
+            text-decoration: none;
+        }
+
+        .brand-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
+            color: beige;
+            font-size: 22px;
+        }
+
+        /* --- Elegant Logo Transition & Animation --- */
+        .logo-img {
+            border-radius: 50%;
+            border: 2px solid beige;
+            object-fit: cover;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.3s ease;
+        }
+
+        /* Interactive logo rotation and zoom on hover */
+        .barrister a:hover .logo-img {
+            transform: rotate(-8deg) scale(1.15);
+            border-color: red;
+        }
+
+        .fav-list {
+            margin: 0;
+            padding: 8px;
+            list-style-type: none;
+            background: azure;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column; 
+            gap: 2px;
+        }
+
+        .fav-list li {
+            display: block;
+        }
+
+        .fav-list a {
+            display: block;
+            padding: 10px 12px;
+            color: black;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s ease, background-color 0.3s ease;
+            border-radius: 5px;
+        }
+
+        .fav-list a:hover {
+            color: rgb(255, 0, 0);
+            background-color: rgba(243, 49, 49, 0.1);
+        }
+
+/* --- Dropdown Container System --- */
+.dropdown {
+    position: relative;
+    width: max-content; /* Keeps the hover area tight around the "Dropdown" text */
 }
 
-/* ==========================================================================
-   MEDIA QUERIES FOR LARGE TV & ULTRA-WIDE DISPLAYS (4K / 1080p TV)
-   ========================================================================== */
-@media (min-width: 1920px) {
-    :root {
-        --container-max-width: 1600px; /* Allows layouts to expand on giant TVs */
-        --hero-title-size: 72px;
-        --section-heading-size: 52px;
-        --body-base-size: 18px; /* Increases readability from far away couch distances */
-    }
-    .hero {
-        max-width: 1100px;
-        padding: 160px 0 120px 0;
-    }
-    .icon-badge {
-        width: 42px;
-        height: 42px;
-        font-size: 18px;
-    }
-    .features-grid {
-        gap: 80px 64px;
-    }
-    .card-title {
-        font-size: 24px;
-    }
-    .card-description {
-        font-size: 16px;
-        max-width: 340px;
-    }
+.dropmenu {
+    display: none;
+    list-style-type: none;
+    padding: 0px;
+    margin: 0;           /* Erases default browser indentations */
+    background: white;
+    
+    /* These properties force the white background to hug the text tightly */
+    width: max-content;  
+    display: none;       
+    position: absolute;  /* Breaks it out of the container layout flow */
+    top: 100%;           /* Positions it directly below the main text button */
+    left: 0;
+    
+    box-shadow: 0px 4px 8px rgba(0,0,0,0.15);
+    box-sizing: content-box; /* Ensures padding doesn't expand the width */
+    z-index: 1000;
+    border-radius: 6px;
 }
-.dropdown{
-        position: relative;
-    }
 
-.dropmenu{
-        display: none;
-        position: absolute;
-        top: 100%;
-        z-index: 1000;
-        background: white;
-        width: 200px;
-        left: 0px;
-    }
-.dropdown:hover .dropmenu{
-        display: inline-block;
-    }
-.dropmenu li:hover{
-        background: cyan;
-    }
+/* Forces the dropdown to show on hover */
+.dropdown:hover .dropmenu {
+    display: block;
+    padding: 0px;
+}
+
+/* This is the magic key that fixes the wide white space background */
+.dropmenu li {
+    display: block;
+    width: max-content;  /* Forces each item row to collapse around its own text */
+    margin: 0;
+    padding: 0px 0px;
+}
+
+/* Strips out the main global nav padding and forces a snug text fit */
+.dropmenu li a {
+    display: block;
+    width: max-content;
+    padding: 6px 3px !important; /* Overrides broad global list padding settings */
+    margin: 0 !important;
+    color: black !important;
+    font-size: 14px;              /* Keeps dropdown options neat and distinct */
+    white-space: nowrap;          /* Keeps text on a single line */
+    background-color: transparent;
+    border-radius: 4px;
+}
+
+/* Clean highlighting effect on item hover */
+.dropmenu li:hover {
+    background: cyan;
+}
+.dropmenu li:hover a {
+    color: black !important;
+}
