@@ -70,91 +70,184 @@
         }
 
         /* ==========================================================================
-           3. SITE NAVIGATION LAYER
+           3. HEADER & NAVIGATION BLOCK (Consistent with Home Page)
            ========================================================================== */
-        .site-header {
-            display: flex;
-            justify-content: space-between;
+        .barrister {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: grid;
+            grid-template-columns: auto 1fr auto;
             align-items: center;
-            padding: 20px 0;
+            gap: 12px;
+            background: linear-gradient(135deg, #6a1b9a, #8e24aa);
+            padding: 14px 20px;
+            margin: 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
         }
 
-        .logo-area {
-            display: flex;
-            align-items: center;
-            gap: 8px;
+        .barrister a {
+            text-decoration: none;
         }
 
-        .logo-icon {
-            background-color: var(--primary-color);
-            color: #ffffff;
+        .brand-link {
+            display: flex;
+            align-items: center;
+            min-width: 0;
+            min-height: 50px;
+        }
+
+        .brand-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+            flex-wrap: nowrap;
+        }
+
+        h1 {
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
+            color: beige;
+            font-size: clamp(1rem, 2vw, 1.45rem);
+            line-height: 1.2;
+            overflow-wrap: anywhere;
+        }
+
+        .logo-img {
             border-radius: 50%;
-            width: 36px;
-            height: 36px;
-            display: flex;
+            border: 2px solid beige;
+            object-fit: cover;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.3s ease;
+            width: 50px;
+            height: 50px;
+            flex-shrink: 0;
+        }
+
+        .barrister a:hover .logo-img {
+            transform: rotate(-8deg) scale(1.15);
+            border-color: #fff;
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
             justify-content: center;
             align-items: center;
-            font-weight: bold;
-            font-size: 20px;
-            font-style: italic;
-        }
-
-        .logo-text {
-            font-size: 24px;
-            font-weight: 700;
-            letter-spacing: 0.5px;
-        }
-
-        .main-nav {
-            display: flex;
-            gap: 32px;
-        }
-
-        .nav-link {
-            color: var(--text-muted);
-            text-decoration: none;
-            font-weight: 500;
-            font-size: 14px;
-            transition: color 0.2s ease;
-        }
-
-        .nav-link:hover, .nav-link.active {
-            color: var(--primary-color);
-        }
-
-        .nav-dropdown {
-            display: flex;
-            align-items: center;
             gap: 4px;
-            cursor: pointer;
-        }
-
-        .nav-dropdown i {
-            font-size: 10px;
-        }
-
-        .header-actions {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-        }
-
-        .btn-outline {
-            border: 1px solid var(--text-muted);
+            border: 0;
             background: transparent;
-            color: var(--text-color);
-            padding: 8px 24px;
-            border-radius: 50px;
-            font-size: 14px;
-            font-weight: 500;
             cursor: pointer;
-            text-decoration: none;
-            transition: all 0.3s ease;
+            padding: 6px;
+            flex-shrink: 0;
         }
 
-        .btn-outline:hover {
-            border-color: var(--primary-color);
-            color: var(--primary-color);
+        .menu-toggle span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: #fff;
+            border-radius: 2px;
+        }
+
+        .fav-list {
+            margin: 0;
+            padding: 0;
+            list-style-type: none;
+            background: transparent !important;
+            border-radius: 0;
+            display: flex;
+            flex-wrap: nowrap;
+            align-items: center;
+            width: max-content !important;
+            margin-left: auto !important;
+            margin-right: 24px !important;
+        }
+
+        .fav-list li {
+            display: inline-flex;
+            margin: 0 16px !important;
+        }
+
+        .favlist li:first-child {
+            margin-left: 0 !important;
+        }
+
+        .fav-list a {
+            display: block;
+            padding: 6px 12px;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            white-space: nowrap;
+            transition: color 0.3s ease, background-color 0.3s ease;
+            border-radius: 999px;
+        }
+
+        .fav-list a:hover {
+            color: white;
+            background: linear-gradient(135deg, #ff7043, #ef5350);
+        }
+
+        .dropdown {
+            position: relative;
+            width: max-content !important;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4px 8px !important;
+            margin: 0 !important;
+        }
+
+        .dropmenu {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            display: none;
+            list-style-type: none;
+            padding: 4px 0px !important;
+            margin: 0;
+            background-color: white;
+            width: max-content !important;
+            box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.15);
+            z-index: 9999;
+            border-radius: 2px;
+            border: 1px solid #b58be3;
+        }
+
+        .dropdown:hover .dropmenu,
+        .dropdown.open .dropmenu {
+            display: block;
+        }
+
+        .dropmenu li {
+            display: block !important;
+            width: max-content !important;
+            margin: 0;
+            padding: 0;
+        }
+
+        .dropmenu li a {
+            display: block !important;
+            width: max-content !important;
+            padding: 6px 12px !important;
+            margin: 0;
+            color: black !important;
+            font-size: 14px;
+            white-space: nowrap;
+            background-color: transparent;
+            border-radius: 0;
+            text-align: left;
+        }
+
+        .dropmenu li:hover {
+            background: #e1f5fe;
+            border-radius: 2px;
+        }
+
+        .dropmenu li:hover a {
+            color: black;
         }
 
         /* ==========================================================================
@@ -396,24 +489,33 @@
 </head>
 <body>
 
-    <header class="container site-header">
-        <div class="logo-area">
-            <div class="logo-icon">e</div>
-            <span class="logo-text">Crypto</span>
-        </div>
-        
-        <nav class="main-nav">
-            <a href="index.html" class="nav-link active">Home</a>
-            <a href="about.html" class="nav-link">About Us</a>
-            <a href="buy.html" class="nav-link">Buy</a>
-            <a href="bit.html" class="nav-link">Bit</a>
-            <a href="contact.html" class="nav-link">Contact</a>
-        </nav>
+    <div class="barrister">
+        <a href="index.html" class="brand-link">
+            <div class="brand-container">
+                <img class="logo-img" src="images/image_fa3cebfa.png" width="50" height="50" alt="Omolaja Farm Logo" />
+                <h1>Welcome to Omolaja Dairy Farm</h1>
+            </div>
+        </a>
 
-        <div class="header-actions">
-            <a href="#" class="btn-outline">Sign In</a>
-        </div>
-    </header>
+        <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <ul class="fav-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html" target="tab">About Us</a></li>
+            <li><a href="bit.html" target="tab">Bit</a></li>
+            <li><a href="buy.html" target="tab">Buy</a></li>
+            <li class="dropdown">
+                <a href="contact.html">Contact ▾</a>
+                <ol class="dropmenu">
+                    <li><a href="fcmb.html" target="tab">FCMB</a></li>
+                </ol>
+            </li>
+        </ul>
+    </div>
 
     <main class="container hero">
         <h1 class="hero-title">Tailwind CSS Template for<br>Crypto, ICO and Web3</h1>
@@ -488,6 +590,33 @@
             </div>
         </div>
     </section>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const toggleButton = document.querySelector('.menu-toggle');
+        const navLinks = document.querySelector('.fav-list');
+        const dropdowns = document.querySelectorAll('.dropdown');
+
+        if (toggleButton && navLinks) {
+            toggleButton.addEventListener('click', () => {
+                const isOpen = navLinks.classList.toggle('active');
+                toggleButton.setAttribute('aria-expanded', String(isOpen));
+                if (window.innerWidth <= 900) {
+                    navLinks.style.display = isOpen ? 'flex' : 'none';
+                }
+            });
+        }
+
+        dropdowns.forEach((dropdown) => {
+            dropdown.addEventListener('click', (event) => {
+                if (window.innerWidth <= 900) {
+                    event.preventDefault();
+                    dropdown.classList.toggle('open');
+                }
+            });
+        });
+    });
+</script>
 
 </body>
 </html>

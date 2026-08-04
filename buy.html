@@ -24,107 +24,226 @@
         }
 
         /* ==========================================================================
-           2. HEADER & NAVIGATION BLOCK
+           2. HEADER & NAVIGATION BLOCK (Consistent with Home Page)
            ========================================================================== */
         .barrister {
-            display: flex;
-            flex-direction: column; 
-            background-color: blueviolet;
-            padding: 12px 15px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(135deg, #6a1b9a, #8e24aa);
+            padding: 14px 20px;
             margin: 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
         }
 
-        .barrister a { text-decoration: none; }
+        .barrister a {
+            text-decoration: none;
+        }
+
+        .brand-link {
+            display: flex;
+            align-items: center;
+            min-width: 0;
+            min-height: 50px;
+        }
 
         .brand-container {
             display: flex;
             align-items: center;
-            gap: 12px;
-            margin-bottom: 12px;
+            gap: 10px;
+            min-width: 0;
+            flex-wrap: nowrap;
         }
 
         h1 {
             margin: 0;
             text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
             color: beige;
-            font-size: 22px;
+            font-size: clamp(1rem, 2vw, 1.45rem);
+            line-height: 1.2;
+            overflow-wrap: anywhere;
         }
 
         .logo-img {
             border-radius: 50%;
             border: 2px solid beige;
             object-fit: cover;
-            transition: transform 0.4s ease;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.3s ease;
+            width: 50px;
+            height: 50px;
+            flex-shrink: 0;
         }
 
         .barrister a:hover .logo-img {
             transform: rotate(-8deg) scale(1.15);
+            border-color: #fff;
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 4px;
+            border: 0;
+            background: transparent;
+            cursor: pointer;
+            padding: 6px;
+            flex-shrink: 0;
+        }
+
+        .menu-toggle span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: #fff;
+            border-radius: 2px;
         }
 
         .fav-list {
             margin: 0;
-            padding: 8px;
+            padding: 0;
             list-style-type: none;
+            background: transparent !important;
+            border-radius: 0;
             display: flex;
-            flex-direction: column; 
-            gap: 2px;
+            flex-wrap: nowrap;
+            align-items: center;
+            width: max-content !important;
+            margin-left: auto !important;
+            margin-right: 24px !important;
+        }
+
+        .fav-list li {
+            display: inline-flex;
+            margin: 0 16px !important;
+        }
+
+        .favlist li:first-child {
+            margin-left: 0 !important;
         }
 
         .fav-list a {
             display: block;
-            padding: 10px 12px;
-            color: black;
+            padding: 6px 12px;
+            color: white;
             text-decoration: none;
             font-weight: bold;
-            transition: all 0.3s ease;
-            border-radius: 5px;
+            white-space: nowrap;
+            transition: color 0.3s ease, background-color 0.3s ease;
+            border-radius: 999px;
         }
 
         .fav-list a:hover {
-            color: white; 
-            background-color: rgba(243, 49, 49, 0.1);
+            color: white;
+            background: linear-gradient(135deg, #ff7043, #ef5350);
         }
 
-        /* --- Dropdown Container System --- */
-        .dropdown { position: relative; width: max-content; }
+        .dropdown {
+            position: relative;
+            width: max-content !important;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4px 8px !important;
+            margin: 0 !important;
+        }
+
         .dropmenu {
-            position: absolute; top: 100%; right: 80px !important;
-            display: none; list-style-type: none; padding: 4px 0px; margin: 0 !important;   
-            background-color: white; width: max-content !important; box-shadow: 0px 4px 12px rgba(0,0,0,0.15);
-            z-index: 9999; border-radius: 6px;
+            position: absolute;
+            top: 100%;
+            right: 0;
+            display: none;
+            list-style-type: none;
+            padding: 4px 0px !important;
+            margin: 0;
+            background-color: white;
+            width: max-content !important;
+            box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.15);
+            z-index: 9999;
+            border-radius: 2px;
+            border: 1px solid #b58be3;
         }
-        .dropdown:hover .dropmenu { display: block !important; }
-        .dropmenu li { display: block !important; width: max-content !important; margin: 0 !important; padding: 0 !important;}
+
+        .dropdown:hover .dropmenu,
+        .dropdown.open .dropmenu {
+            display: block;
+        }
+
+        .dropmenu li {
+            display: block !important;
+            width: max-content !important;
+            margin: 0;
+            padding: 0;
+        }
+
         .dropmenu li a {
-            display: block; width: max-content !important; padding: 4px 10px !important; margin: 0 !important;
-            color: black !important; font-size: 14px; white-space: nowrap; background-color: transparent; border-radius: 4px; text-align: left;
+            display: block !important;
+            width: max-content !important;
+            padding: 6px 12px !important;
+            margin: 0;
+            color: black !important;
+            font-size: 14px;
+            white-space: nowrap;
+            background-color: transparent;
+            border-radius: 0;
+            text-align: left;
         }
-        .dropmenu li:hover { background: cyan; border-radius: 4px;}
+
+        .dropmenu li:hover {
+            background: #e1f5fe;
+            border-radius: 2px;
+        }
+
+        .dropmenu li:hover a {
+            color: black;
+        }
 
         /* ==========================================================================
            3. HERO BANNER
            ========================================================================== */
         .hero-banner {
-            width: 100%;
-            height: var(--banner-height);
+            position: relative;
+            width: calc(100% - 40px);
+            max-width: 1200px;
+            min-height: var(--banner-height);
+            margin: 20px auto;
+            border-radius: 18px;
+            overflow: hidden;
             background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1528498033373-3c6c08e93d79?auto=format&fit=crop&w=1200&q=80');
             background-size: cover;
             background-position: center;
+            background-repeat: no-repeat;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
             text-align: center;
-            padding: 0 20px;
+            padding: 40px 20px;
             box-sizing: border-box;
         }
 
         .hero-banner h2 {
             color: #ffffff;
             font-size: var(--hero-title-size);
-            margin: 0;
+            margin: 0 0 15px 0;
             text-transform: uppercase;
+            letter-spacing: 2px;
             text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.7);
+        }
+
+        .hero-banner p {
+            color: #ffebd7;
+            font-size: var(--hero-desc-size);
+            max-width: 720px;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6);
+            line-height: 1.5;
         }
 
         /* ==========================================================================
@@ -221,6 +340,82 @@
         /* ==========================================================================
            5. MEDIA QUERIES
            ========================================================================== */
+        @media (max-width: 900px) {
+            .barrister {
+                position: sticky;
+                top: 0;
+                z-index: 1000;
+                align-items: center;
+                padding: 12px 14px;
+                grid-template-columns: auto 1fr auto;
+            }
+
+            .brand-link {
+                width: auto;
+            }
+
+            .brand-container {
+                width: auto;
+                flex-wrap: nowrap;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .fav-list {
+                position: absolute;
+                top: calc(100% + 6px);
+                right: 12px;
+                left: auto;
+                width: min(68vw, 320px);
+                display: none;
+                flex-direction: column;
+                align-items: stretch;
+                padding: 12px;
+                border-radius: 14px;
+                background: linear-gradient(180deg, #6a1b9a, #8e24aa);
+                box-shadow: 0 16px 34px rgba(0, 0, 0, 0.25);
+                margin-top: 0;
+                z-index: 1200;
+            }
+
+            .fav-list.active {
+                display: flex;
+            }
+
+            .fav-list li,
+            .fav-list a,
+            .dropdown {
+                width: 100%;
+            }
+
+            .fav-list li {
+                margin: 0 !important;
+            }
+
+            .fav-list a {
+                padding: 12px 14px;
+                color: #fff;
+                background: rgba(255, 255, 255, 0.08);
+                border-radius: 10px;
+            }
+
+            .fav-list a:hover {
+                color: #fff;
+                background: rgba(255, 255, 255, 0.18);
+            }
+
+            .dropdown .dropmenu {
+                position: static;
+                margin-top: 6px;
+                width: 100%;
+                background: #f6f0ff;
+                box-shadow: none;
+                border-radius: 8px;
+            }
+        }
+
         @media (min-width: 768px) {
             .barrister { flex-direction: row; justify-content: space-between; align-items: center; padding: 12px 30px; }
             .brand-container { margin-bottom: 0; }
@@ -241,21 +436,28 @@
 
     <!-- Header Navigation Section -->
     <div class="barrister">
-        <a href="index.html">
+        <a href="index.html" class="brand-link">
             <div class="brand-container">
                 <img class="logo-img" src="images/image_fa3cebfa.png" width="50" height="50" alt="Omolaja Farm Logo" />
                 <h1>Welcome to Omolaja Dairy Farm</h1>
             </div>
         </a>
+
+        <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
         <ul class="fav-list">
             <li><a href="index.html">Home</a></li>
             <li><a href="about.html" target="tab">About Us</a></li>
-            <li><a href="bit.html" target="tab">bit</a></li>
-            <li><a href="buy.html" target="tab">buy</a></li>
-            <li class="dropdown"> 
-                <a href="contact.html">contact ▾</a>
+            <li><a href="bit.html" target="tab">Bit</a></li>
+            <li><a href="buy.html" target="tab">Buy</a></li>
+            <li class="dropdown">
+                <a href="contact.html">Contact ▾</a>
                 <ol class="dropmenu">
-                    <li><a href="fcmb.html" target="tab">fcmb</a></li>
+                    <li><a href="fcmb.html" target="tab">FCMB</a></li>
                 </ol>
             </li>
         </ul>
@@ -314,6 +516,33 @@
             &copy; 2026 Omolaja Dairy Farm. All rights reserved.
         </p>
     </footer>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const toggleButton = document.querySelector('.menu-toggle');
+        const navLinks = document.querySelector('.fav-list');
+        const dropdowns = document.querySelectorAll('.dropdown');
+
+        if (toggleButton && navLinks) {
+            toggleButton.addEventListener('click', () => {
+                const isOpen = navLinks.classList.toggle('active');
+                toggleButton.setAttribute('aria-expanded', String(isOpen));
+                if (window.innerWidth <= 900) {
+                    navLinks.style.display = isOpen ? 'flex' : 'none';
+                }
+            });
+        }
+
+        dropdowns.forEach((dropdown) => {
+            dropdown.addEventListener('click', (event) => {
+                if (window.innerWidth <= 900) {
+                    event.preventDefault();
+                    dropdown.classList.toggle('open');
+                }
+            });
+        });
+    });
+</script>
 
 </body>
 </html>
