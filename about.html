@@ -600,32 +600,5 @@
         </p>
     </footer>
 
-<script>
-    document.addEventListener('DOMContentLoaded', () => {
-        const toggleButton = document.querySelector('.menu-toggle');
-        const navLinks = document.querySelector('.fav-list');
-        const dropdowns = document.querySelectorAll('.dropdown');
-
-        if (toggleButton && navLinks) {
-            toggleButton.addEventListener('click', () => {
-                const isOpen = navLinks.classList.toggle('active');
-                toggleButton.setAttribute('aria-expanded', String(isOpen));
-                if (window.innerWidth <= 900) {
-                    navLinks.style.display = isOpen ? 'flex' : 'none';
-                }
-            });
-        }
-
-        dropdowns.forEach((dropdown) => {
-            dropdown.addEventListener('click', (event) => {
-                if (window.innerWidth <= 900) {
-                    event.preventDefault();
-                    dropdown.classList.toggle('open');
-                }
-            });
-        });
-    });
-</script>
-
 </body>
 </html>

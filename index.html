@@ -838,11 +838,11 @@
             </div>
         </a>
 
-        <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false">
+        <!-- <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false">
             <span></span>
             <span></span>
             <span></span>
-        </button>
+        </button> -->
 
         <ul class="fav-list">
             <li><a href="index.html">Home</a></li>
@@ -982,60 +982,5 @@
         &copy; 2024 Omolaja Dairy Farm. All rights reserved.
     </p>
 </footer>
-<script>
-    document.addEventListener('DOMContentLoaded', () => {
-        const toggleButton = document.querySelector('.menu-toggle');
-        const navLinks = document.querySelector('.fav-list');
-        const dropdowns = document.querySelectorAll('.dropdown');
-
-        if (toggleButton && navLinks) {
-            toggleButton.addEventListener('click', () => {
-                const isOpen = navLinks.classList.toggle('active');
-                toggleButton.setAttribute('aria-expanded', String(isOpen));
-                if (window.innerWidth <= 900) {
-                    navLinks.style.display = isOpen ? 'flex' : 'none';
-                }
-            });
-        }
-
-        dropdowns.forEach((dropdown) => {
-            dropdown.addEventListener('click', (event) => {
-                if (window.innerWidth <= 900) {
-                    event.preventDefault();
-                    dropdown.classList.toggle('open');
-                }
-            });
-        });
-
-        const modal = document.createElement('div');
-        modal.className = 'welcome-modal';
-        modal.innerHTML = `
-            <div class="welcome-modal-card">
-                <h3>Do you love dairy products?</h3>
-                <p>Choose yes or no to continue.</p>
-                <div class="modal-actions">
-                    <button class="modal-btn yes" type="button">Yes</button>
-                    <button class="modal-btn no" type="button">No</button>
-                </div>
-                <div class="modal-response"></div>
-            </div>
-        `;
-
-        document.body.appendChild(modal);
-
-        const responseBox = modal.querySelector('.modal-response');
-        const closeModal = () => modal.classList.add('hidden');
-
-        modal.querySelector('.modal-btn.yes').addEventListener('click', () => {
-            responseBox.textContent = 'Welcome to Omolaja Dairy Farm';
-            closeModal();
-        });
-
-        modal.querySelector('.modal-btn.no').addEventListener('click', () => {
-            responseBox.textContent = 'Nothing for you';
-            closeModal();
-        });
-    });
-</script>
 </body>
 </html>
